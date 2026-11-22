@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { getAllPosts } from "../lib/posts";
 
 export default function Home() {
@@ -11,79 +12,114 @@ export default function Home() {
   );
 
   return (
-    <main className="site-shell">
-      <header className="topbar">
-        <Link className="brand" href="/" aria-label="半页书首页">
-          <span className="brand-mark" aria-hidden="true">半</span>
-          <span>半页书</span>
-        </Link>
-        <nav className="nav" aria-label="主导航">
-          <a href="#notes">笔记</a>
-          <a href="#categories">分类</a>
-          <a href="#about">关于</a>
-        </nav>
-        <div className="status"><span aria-hidden="true" />NOTES ONLINE</div>
+    <>
+      <header className="navbar">
+        <div className="navbar-inner">
+          <Link className="brand" href="/" aria-label="半页书首页">
+            <span className="brand-mark" aria-hidden="true">半</span>
+            <span>半页书</span>
+            <span className="brand-sub">Half a Page</span>
+          </Link>
+
+          <div className="nav-right">
+            <nav className="nav" aria-label="主导航">
+              <a href="#notes">笔记</a>
+              <a href="#categories">分类</a>
+              <a href="#about">关于</a>
+              <a className="home-link" href="https://www.qydu.top/">个人主页 ↗</a>
+            </nav>
+            <ThemeToggle />
+          </div>
+        </div>
       </header>
 
-      <section className="hero">
-        <div>
-          <p className="eyebrow">PERSONAL KNOWLEDGE LOG / 2026</p>
-          <h1>半页<span>书</span></h1>
-          <p className="subtitle">把学过的东西，写成可以返回的路。</p>
-        </div>
-        <aside className="hero-side" aria-label="站点摘要">
-          <p className="prompt">
-            guest@banyeshu:~$ <b>ls ./notes</b><br />
-            react/ git/ ai/ systems/<br />
-            guest@banyeshu:~$ <span className="cursor" aria-hidden="true" />
-          </p>
-          <div className="hero-counts">
-            <div><strong>{String(posts.length).padStart(2, "0")}</strong><span>PUBLISHED NOTES</span></div>
-            <div><strong>{String(categories.length).padStart(2, "0")}</strong><span>KNOWLEDGE PATHS</span></div>
+      <main className="site-shell">
+        <section className="hero">
+          <div className="hero-main">
+            <span className="pill accent">PERSONAL KNOWLEDGE LOG · 2026</span>
+            <h1>
+              半页书<span>Half a Page</span>
+            </h1>
+            <p className="subtitle">把学过的东西，写成可以返回的路。</p>
           </div>
-        </aside>
-      </section>
 
-      <div className="content-grid">
-        <section id="notes">
-          <h2 className="section-title"><span>01 /</span> 最近笔记</h2>
-          <div className="notes-list">
-            {posts.map((post, index) => (
-              <Link className="note-card" href={`/notes/${post.slug}`} key={post.slug}>
-                <div className="note-meta">
-                  <span>N.{String(posts.length - index).padStart(3, "0")}</span>
-                  <time dateTime={post.date}>{post.date.replaceAll("-", ".")}</time>
-                </div>
-                <div>
-                  <h3>{post.title}</h3>
-                  <p>{post.description}</p>
-                  <div className="note-tags"><span>{post.category}</span><span>{post.readingTime} 分钟阅读</span></div>
-                </div>
-                <span className="note-arrow" aria-hidden="true">→</span>
-              </Link>
-            ))}
-          </div>
+          <aside className="hero-stats" aria-label="站点统计">
+            <div className="stat-box">
+              <strong>{String(posts.length).padStart(2, "0")}</strong>
+              <span>PUBLISHED NOTES</span>
+            </div>
+            <div className="stat-box">
+              <strong>{String(categories.length).padStart(2, "0")}</strong>
+              <span>CATEGORIES</span>
+            </div>
+          </aside>
         </section>
 
-        <aside className="sidebar">
-          <section id="categories">
-            <h2 className="section-title"><span>02 /</span> 分类</h2>
-            <div className="tag-list">
-              {categories.map(([name, count]) => <span className="tag" key={name}>{name}<em>{String(count).padStart(2, "0")}</em></span>)}
+        <div className="content-grid">
+          <section id="notes">
+            <div className="section-head">
+              <h2 className="section-title">最近笔记</h2>
+              <span className="section-kicker">01 / NOTES</span>
             </div>
-          </section>
-          <section id="about">
-            <h2 className="section-title"><span>03 /</span> 关于</h2>
-            <div className="about-card">
-              <div className="prompt">// README.md</div>
-              <p>这里记录编程、工具和人工智能的学习笔记。不追求面面俱到，只把真正理解过的东西留下来。</p>
-              <div className="signature">— 一个持续学习的普通人</div>
-            </div>
-          </section>
-        </aside>
-      </div>
 
-      <footer className="footer"><span>© 2026 半页书 · BUILT FROM MARKDOWN</span><span>KEEP LEARNING / KEEP WRITING</span></footer>
-    </main>
+            <div className="notes-list">
+              {posts.map((post, index) => (
+                <Link className="note-card" href={`/notes/${post.slug}`} key={post.slug}>
+                  <div>
+                    <div className="note-meta-row">
+                      <span className="pill accent">{post.category}</span>
+                      <span>#{String(posts.length - index).padStart(2, "0")}</span>
+                      <time dateTime={post.date}>{post.date.replaceAll("-", ".")}</time>
+                      <span>·</span>
+                      <span>{post.readingTime} 分钟阅读</span>
+                    </div>
+                    <h3>{post.title}</h3>
+                    <p>{post.description}</p>
+                  </div>
+                  <span className="note-arrow" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <aside className="sidebar">
+            <section id="categories">
+              <div className="section-head">
+                <h2 className="section-title">分类</h2>
+                <span className="section-kicker">02 / TAGS</span>
+              </div>
+              <div className="side-card">
+                <div className="tag-list">
+                  {categories.map(([name, count]) => (
+                    <span className="tag" key={name}>
+                      {name}
+                      <em>{String(count).padStart(2, "0")}</em>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="about">
+              <div className="section-head">
+                <h2 className="section-title">关于博客</h2>
+                <span className="section-kicker">03 / ABOUT</span>
+              </div>
+              <div className="side-card about-card">
+                <p>
+                  这里记录人工智能、大语言模型、工具和编程的学习笔记。不追求面面俱到，只把真正理解过的东西留下来。
+                </p>
+                <div className="signature">— 杜群瑶 (CryoLogicat)</div>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <footer className="footer">
+          <span>© 2026 半页书 · 杜群瑶 (CryoLogicat)</span>
+          <a href="https://www.qydu.top/">返回个人主页 ↗</a>
+        </footer>
+      </main>
+    </>
   );
 }

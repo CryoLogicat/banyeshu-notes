@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Markdown } from "../../../components/Markdown";
+import { ThemeToggle } from "../../../components/ThemeToggle";
 import { getAllPosts, getPostBySlug } from "../../../lib/posts";
 
 export function generateStaticParams() {
@@ -23,21 +24,42 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
 
   return (
-    <main className="article-shell">
-      <header className="article-topbar">
-        <Link className="brand" href="/"><span className="brand-mark" aria-hidden="true">半</span><span>半页书</span></Link>
-        <Link className="back-link" href="/">← 返回笔记目录</Link>
+    <>
+      <header className="navbar">
+        <div className="navbar-inner">
+          <Link className="brand" href="/" aria-label="半页书首页">
+            <span className="brand-mark" aria-hidden="true">半</span>
+            <span>半页书</span>
+            <span className="brand-sub">Half a Page</span>
+          </Link>
+
+          <div className="nav-right">
+            <Link className="back-link" href="/">← 返回目录</Link>
+            <ThemeToggle />
+          </div>
+        </div>
       </header>
-      <article>
-        <header className="article-header">
-          <p className="article-kicker">{post.category.toUpperCase()} / {post.date.replaceAll("-", ".")}</p>
-          <h1 className="article-title">{post.title}</h1>
-          <p className="article-description">{post.description}</p>
-          <div className="article-info"><span>{post.readingTime} 分钟阅读</span><span>MARKDOWN SOURCE</span></div>
-        </header>
-        <Markdown source={post.content} />
-      </article>
-      <footer className="article-footer"><Link className="back-link" href="/">← 继续浏览全部笔记</Link></footer>
-    </main>
+
+      <main className="article-shell">
+        <article>
+          <header className="article-header">
+            <div className="article-kicker">
+              <span className="pill accent">{post.category}</span>
+              <time dateTime={post.date}>{post.date.replaceAll("-", ".")}</time>
+              <span>·</span>
+              <span>{post.readingTime} 分钟阅读</span>
+            </div>
+            <h1 className="article-title">{post.title}</h1>
+            <p className="article-description">{post.description}</p>
+          </header>
+          <Markdown source={post.content} />
+        </article>
+
+        <footer className="article-footer">
+          <Link className="back-link" href="/">← 继续浏览全部笔记</Link>
+          <a className="back-link" href="https://www.qydu.top/">个人主页 ↗</a>
+        </footer>
+      </main>
+    </>
   );
 }
