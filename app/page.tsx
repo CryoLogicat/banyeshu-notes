@@ -26,6 +26,7 @@ export default function Home() {
               <a href="#notes">笔记</a>
               <a href="#categories">分类</a>
               <a href="#about">关于</a>
+              <Link href="/write">写文章</Link>
               <a className="home-link" href="https://www.qydu.top/">个人主页 ↗</a>
             </nav>
             <ThemeToggle />
