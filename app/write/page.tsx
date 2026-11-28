@@ -45,9 +45,10 @@ function slugify(input: string): string {
   return input
     .toLowerCase()
     .trim()
-    .replace(/[^a-z0-9\u4e00-\u9fa5\s-]/g, "")
+    .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 function parseFrontmatter(raw: string): Partial<DraftState> {
@@ -124,8 +125,9 @@ export default function WritePage() {
   const readingTime = useMemo(() => estimateReadingTime(draft.content), [draft.content]);
 
   const effectiveSlug = useMemo(() => {
-    const raw = draft.slug.trim() || slugify(draft.title) || `note-${draft.date}`;
-    return raw.replace(/\.md$/i, "");
+    const raw = slugify(draft.slug) || slugify(draft.title);
+    if (!raw) return `note-${draft.date}`;
+    return draft.slug.trim() ? raw : `${raw}-${draft.date}`;
   }, [draft.slug, draft.title, draft.date]);
 
   const fullMarkdown = useMemo(() => {
