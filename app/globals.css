@@ -629,6 +629,20 @@ button:focus-visible {
   margin: 2em 0;
 }
 
+.markdown .math-block {
+  margin: 1.5em 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.markdown .math-inline {
+  padding: 0 2px;
+}
+
 .article-footer {
   margin-top: 56px;
   padding-top: 24px;
